@@ -17,12 +17,12 @@ $currentRole = $_SESSION['role'] ?? '';
 <body>
 <header class="topbar">
   <a class="brand" href="<?= e(app_url('index.php')) ?>">
-    <span class="brand-mark" aria-hidden="true">CR</span>
-    <span class="brand-copy"><strong>COMPLAINT RESOLUTION</strong><small>ISP CUSTOMER SUPPORT · SERVICE DESK</small></span>
+    <span class="brand-mark">CR</span>
+    <span class="brand-copy"><strong>COMPLAINT RESOLUTION</strong><small>ISP CUSTOMER SUPPORT</small></span>
   </a>
   <nav class="top-nav" aria-label="Account navigation">
     <?php if (!empty($_SESSION['user_id'])): ?>
-      <span class="user-chip"><span class="user-dot"></span><?= e($_SESSION['username'] ?? '') ?><span class="role-label"><?= e(str_replace('_', ' ', $currentRole)) ?></span></span>
+      <span class="user-chip"><span class="user-dot"></span><?= e($_SESSION['username'] ?? '') ?><span class="role-label"><?= e($currentRole === 'support_staff' ? 'Admin' : str_replace('_', ' ', $currentRole)) ?></span></span>
       <a class="logout-link" href="<?= e(app_url('logout.php')) ?>">Sign out <span aria-hidden="true">↗</span></a>
     <?php endif; ?>
   </nav>

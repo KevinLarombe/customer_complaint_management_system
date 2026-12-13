@@ -7,7 +7,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     $username = trim((string)($_POST['username'] ?? ''));
     $password = (string)($_POST['password'] ?? '');
-    $stmt = $pdo->prepare('SELECT user_id, username, password_hash, role, technician_id FROM user_accounts WHERE username = ?');
+    $stmt = $pdo->prepare(
+        'SELECT user_id, username, password_hash, role,
+                CASE WHEN role = \'technician\' THEN user_id ELSE NULL END AS technician_id
+         FROM users
+         WHERE username = ?'
+    );
     $stmt->execute([$username]);
     $user = $stmt->fetch();
     if ($user && password_verify($password, $user['password_hash'])) {
@@ -23,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = 'Sign in';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="panel auth-panel"><div class="auth-brand"><span class="brand-mark" aria-hidden="true">CR</span><span class="eyebrow">ISP SUPPORT PORTAL</span><h1>Welcome back</h1><p>Sign in to your support workspace and continue where you left off.</p></div>
+<section class="panel auth-panel"><div class="auth-brand"><span class="brand-mark">CR</span><h1>Welcome back</h1><p>Sign in to your support workspace.</p></div>
 <?php if (isset($_GET['setup'])): ?><p class="form-success">Support staff account created. Sign in below.</p><?php endif; ?>
 <?php if (isset($_GET['registered'])): ?><p class="form-success">Technician account created. Sign in below.</p><?php endif; ?>
 <?php if ($error): ?><p class="form-error"><?= e($error) ?></p><?php endif; ?>
