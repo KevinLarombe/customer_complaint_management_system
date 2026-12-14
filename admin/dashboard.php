@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'creat
     } else {
         try {
             $pdo->beginTransaction();
+            $customerId = null;
             if ($serviceAddress === '') {
                 $stmt = $pdo->prepare(
                     "SELECT user_id
